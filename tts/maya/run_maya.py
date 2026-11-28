@@ -1,4 +1,4 @@
-"""maya2-native server (maya3.server) with an application-level API key and voices that survive restarts.
+"""Maya TTS server: the Maya engine (maya3.server, vendored unchanged in ./engine) with an application-level API key and voices that survive restarts.
 
 Every route except /health requires `Authorization: Bearer $MAYA_API_KEY` (HTTP and the
 /v1/tts/stream WebSocket handshake alike); voice-agent's Maya client already sends it from the
@@ -22,7 +22,10 @@ import traceback
 from pathlib import Path
 
 from aiohttp import web
-import maya3.server as srv
+
+# The TTS engine (maya3 + serve/tts/scripts/configs) is vendored in ./engine; import it from there, not the venv.
+sys.path.insert(0, str(Path(__file__).resolve().parent / "engine"))
+import maya3.server as srv  # noqa: E402
 
 KEY = os.environ.get("MAYA_API_KEY", "")
 if len(KEY) < 24:
@@ -33,7 +36,7 @@ VOICES_DIR = Path(os.environ.get("MAYA_VOICES_DIR", Path(__file__).resolve().par
 VOICES_FILE = VOICES_DIR / "voices.json"
 VOICES_PATH = "/v1/voices"
 LAG_WARN_S = int(os.environ.get("LOOP_LAG_WARN_MS", "50")) / 1000  # 0 disables the loop watchdog
-log = logging.getLogger("maya2")
+log = logging.getLogger("maya")
 _store_lock = asyncio.Lock()
 
 
@@ -88,7 +91,7 @@ _original_voice_fields = srv.Maya3Server._voice_fields
 async def _voice_fields(self, request):
     """Same parsing as maya3; also keeps the parsed fields + audio on the request for persist_voices."""
     fields, audio = await _original_voice_fields(self, request)
-    request["maya2_voice"] = (fields, audio)
+    request["maya_voice"] = (fields, audio)
     return fields, audio
 
 
@@ -100,7 +103,7 @@ async def persist_voices(request, handler):
     response = await handler(request)
     try:
         if request.method == "POST" and request.path == VOICES_PATH and response.status == 201:
-            fields, audio = request["maya2_voice"]
+            fields, audio = request["maya_voice"]
             body = json.loads(response.body)
             ref_text = fields.get("ref_text")
             async with _store_lock:

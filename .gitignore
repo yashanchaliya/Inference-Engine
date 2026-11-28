@@ -8,7 +8,7 @@ __pycache__/
 *.pyc
 # runtime data: logs, cloned voices, mlflow store
 *.log
-tts/maya2/voices/
+tts/maya/voices/
 mlflow/mlflow.db
 mlflow/artifacts/
 # backups
@@ -19,3 +19,7 @@ mlflow/
 ops/
 ar_setup.sh
 gemma_install.sh
+# triton kernel cache (built at runtime)
+tts/maya/engine/serve/scratch/
+# Hugging Face model cache (HF_HOME for Maya)
+models/
