@@ -1,0 +1,15 @@
+{
+  "caller_gender": {
+    "type": "choice",
+    "instructions": "Decide the caller's gender. Use BOTH the voice in the audio and the caller's own first-person grammar in the transcript given in Context (for example raha/rahi). If they disagree, answer unknown.",
+    "criteria": {
+      "male": "Adult male voice",
+      "female": "Adult female voice",
+      "unknown": "Too little speech, or cannot tell"
+    }
+  },
+  "caller_frustrated": {
+    "type": "noul",
+    "instructions": "The caller sounds frustrated or angry."
+  }
+}

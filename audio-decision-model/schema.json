@@ -1,0 +1,13 @@
+{
+  "type": "object",
+  "properties": {
+    "gender": {"type": "string", "enum": ["male", "female", "unknown"]},
+    "age_band": {"type": "string", "enum": ["child", "young_adult", "adult", "senior", "unknown"]},
+    "emotion": {"type": "string", "enum": ["calm", "happy", "frustrated", "angry", "confused", "sad", "neutral"]},
+    "speaking_pace": {"type": "string", "enum": ["slow", "normal", "fast", "unknown"]},
+    "language": {"type": "string", "description": "ISO 639-1 code of the main language spoken, or unknown"},
+    "background_noise": {"type": "string", "enum": ["none", "low", "high"]}
+  },
+  "required": ["gender", "age_band", "emotion", "speaking_pace", "language", "background_noise"],
+  "additionalProperties": false
+}

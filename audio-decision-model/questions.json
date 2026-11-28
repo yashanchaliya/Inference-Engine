@@ -1,0 +1,15 @@
+{
+  "caller_gender": {
+    "type": "choice",
+    "instructions": "Judge the speaker's gender from how the voice sounds only. Ignore the words and the grammar.",
+    "criteria": {
+      "male": "Adult male voice",
+      "female": "Adult female voice",
+      "unknown": "Too little speech, or cannot tell"
+    }
+  },
+  "caller_frustrated": {
+    "type": "noul",
+    "instructions": "The caller sounds frustrated or angry."
+  }
+}

@@ -1,0 +1,21 @@
+# secrets
+.env
+.env.*
+ops/secrets/
+# environments / caches
+.venv/
+__pycache__/
+*.pyc
+# runtime data: logs, cloned voices, mlflow store
+*.log
+tts/maya2/voices/
+mlflow/mlflow.db
+mlflow/artifacts/
+# backups
+*.bak
+
+# kept on this box only
+mlflow/
+ops/
+ar_setup.sh
+gemma_install.sh
